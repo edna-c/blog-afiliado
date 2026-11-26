@@ -7,6 +7,8 @@
 import { produtos, type ProductId, type ProdutoAfiliado } from '../data/products';
 import {
 	mlAffiliateAttrs,
+	pageSlugFromPathname,
+	resolveProductOfferUrl,
 	shopeeAffiliateAttrs,
 	type AffiliateCtaPosition,
 } from '../utils/affiliateTracking';
@@ -19,6 +21,11 @@ interface Props {
 	class?: string;
 	/** Padrão: mostra o ícone. Só desligar na página que pedir. */
 	showIcon?: boolean;
+	/**
+	 * Microcopy de frete/entrega (padrão cooktop).
+	 * Use em fogão quando o experimento CRO pedir o mesmo gatilho visual.
+	 */
+	freightCta?: boolean;
 }
 
 const {
@@ -28,18 +35,20 @@ const {
 	ctaPosition = 'justification',
 	class: pairClass = 'not-prose cta-affiliate-pair mt-6',
 	showIcon = true,
+	freightCta: freightCtaProp,
 } = Astro.props;
 
 const links = produtos[productId] as ProdutoAfiliado;
+const pageSlug = pageSlugFromPathname(Astro.url.pathname);
 const pending = links.affiliatePending === true;
 const rel = pending
 	? 'noopener noreferrer nofollow'
 	: 'noopener noreferrer nofollow sponsored';
 const disclosure = pending ? 'abre em nova aba' : 'abre em nova aba (link patrocinado)';
-const mlUrl = links.ml;
-const shopeeUrl = links.shopee;
+const mlUrl = resolveProductOfferUrl(links, 'ml', pageSlug, ctaPosition) ?? links.ml;
+const shopeeUrl = resolveProductOfferUrl(links, 'shopee', pageSlug, ctaPosition) ?? links.shopee;
 const single = Boolean(mlUrl) !== Boolean(shopeeUrl);
-const freightCta = productNoun === 'cooktop';
+const freightCta = freightCtaProp ?? productNoun === 'cooktop';
 const mlLabel = freightCta
 	? '👉 Ver preço, frete grátis e entrega rápida no Mercado Livre'
 	: 'Ver preço no Mercado Livre';

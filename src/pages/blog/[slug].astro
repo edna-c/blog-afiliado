@@ -103,6 +103,9 @@ const isNichoSuporte = post.id === 'fogao-cabe-no-meu-nicho';
 const pageHeading = isNichoSuporte
 	? (post.data.headline ?? 'O fogão cabe no meu nicho?')
 	: post.data.title;
+/** Meta SERP — não altera H1 (`pageHeading`) nem o `description` editorial visível. */
+const pageSeoTitle = post.data.seoTitle ?? `${post.data.title} | Casa Prática Eletro`;
+const pageSeoDescription = post.data.seoDescription ?? post.data.description;
 
 /**
  * Pareamento editorial por slug — reforça a intenção dona (sem cruzar hubs errados):
@@ -299,15 +302,15 @@ const graph: Record<string, unknown>[] = [
 		'@type': 'WebPage',
 		'@id': webpageId,
 		url: canonical,
-		name: `${post.data.title} | Casa Prática Eletro`,
-		description: post.data.description,
+		name: pageSeoTitle,
+		description: pageSeoDescription,
 		mainEntity: { '@id': articleId },
 	},
 	{
 		'@type': 'Article',
 		'@id': articleId,
 		headline: pageHeading,
-		description: post.data.description,
+		description: pageSeoDescription,
 		image: [ogImage],
 		author: { '@id': orgId },
 		publisher: { '@id': orgId },
@@ -333,12 +336,12 @@ const structuredData = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <BaseLayout
-	title={`${post.data.title} | Casa Prática Eletro`}
-	description={post.data.description}
+	title={pageSeoTitle}
+	description={pageSeoDescription}
 	canonical={canonical}
 	openGraph={{
-		title: `${post.data.title} | Casa Prática Eletro`,
-		description: post.data.description,
+		title: pageSeoTitle,
+		description: pageSeoDescription,
 		url: canonical,
 		image: ogImage,
 		imageAlt: ogImageAlt,

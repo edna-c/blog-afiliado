@@ -13,9 +13,10 @@ const canonicalPath = '/fogao-atlas-e-bom/';
 const canonical = new URL(canonicalPath.replace(/^\//, ''), site).href;
 
 const headline = 'Fogão Atlas é bom? Quando vale a pena (Mônaco Plus e Atenas Glass)';
-const pageTitle = `${headline} | Casa Prática Eletro`;
+const pageTitle =
+	'Fogão Atlas é Bom em 2026? Análise Sincera, Prós, Contras e Melhores Modelos';
 const description =
-	'Fogão Atlas é bom? Veja quando a marca faz sentido, o que muda entre Mônaco Plus e Atenas Glass e confira preço, frete e entrega nas lojas parceiras.';
+	'Descubra se o fogão Atlas é bom mesmo antes de comprar. Analisamos durabilidade, forno, acabamento mesa de vidro ou inox e os modelos com melhor custo-benefício em 2026.';
 
 const monacoImage = '/images/melhores/melhor-fogao-4-bocas/atlas-monaco-plus.webp';
 const atenasImage = '/images/melhores/melhor-fogao-mesa-de-vidro/atlas-atenas-glass.webp';
@@ -28,13 +29,15 @@ const publishedTime = '2026-09-01T20:00:00-03:00';
 const modifiedTime = '2026-11-11T21:56:00-03:00';
 
 const offerFreightDescription =
-	'Confira preço, frete e prazo de entrega na sua região no Mercado Livre e na Shopee.';
+	'Confira preço, frete, prazo de entrega e voltagem no anúncio da sua região — Mercado Livre e Shopee.';
 const offerTrustLines = [
-	'Preço, frete e estoque variam por região — confira na loja no momento da compra.',
+	'Confira voltagem, frete e prazo de entrega no anúncio antes de fechar.',
 	'Alguns links geram comissão para o site, sem custo extra para você.',
 ];
-const mlFreightCta = 'Ver preço, frete e entrega no Mercado Livre';
-const shopeeFreightCta = 'Ver preço, frete e entrega na Shopee';
+const mlFreightCta = '👉 Ver preço, frete grátis e entrega rápida no Mercado Livre';
+const shopeeFreightCta = '👉 Ver preço, frete grátis e entrega rápida na Shopee';
+const heroOfferDescription =
+	'Mônaco Plus (mesa inox) e Atenas Glass (mesa de vidro): confira preço, frete, prazo e voltagem no anúncio antes de decidir.';
 
 const breadcrumbLabel = 'Fogão Atlas é bom?';
 
@@ -117,19 +120,33 @@ const structuredData = {
 			<EditorialTrustRibbon />
 		</div>
 
-		<div class="mt-10">
+		<div class="mt-10 space-y-6">
 			<AffiliateOfferBlock
 				id="oferta-atlas-destaque"
 				variant="featured"
 				productName="Atlas Mônaco Plus"
 				productId="atlasMonacoPlus"
-				heading="Ver preço do Atlas Mônaco Plus agora"
-				description={offerFreightDescription}
-				mercadoLivreUrl={produtos.atlasMonacoPlus.ml}
+				heading="Atlas Mônaco Plus — mesa inox, ver preço agora"
+				description={heroOfferDescription}
+				mercadoLivreUrl={produtos.atlasMonacoPlus.ml!}
 				shopeeUrl={produtos.atlasMonacoPlus.shopee}
 				mlCtaLabel={mlFreightCta}
 				shopeeCtaLabel={shopeeFreightCta}
 				trustLines={offerTrustLines}
+				ctaPosition="hero"
+			/>
+			<AffiliateOfferBlock
+				id="oferta-atenas-glass-topo"
+				productName="Atlas Atenas Glass"
+				productId="atlasAtenasGlass"
+				heading="Atlas Atenas Glass — mesa de vidro, ver preço agora"
+				description="Mesma marca, mesa de vidro temperado. Confira frete, prazo e voltagem no Mercado Livre e na Shopee."
+				mercadoLivreUrl={produtos.atlasAtenasGlass.ml!}
+				shopeeUrl={produtos.atlasAtenasGlass.shopee}
+				mlCtaLabel={mlFreightCta}
+				shopeeCtaLabel={shopeeFreightCta}
+				trustLines={offerTrustLines}
+				ctaPosition="hero"
 			/>
 		</div>
 
@@ -244,7 +261,7 @@ const structuredData = {
 				productId="atlasMonacoPlus"
 				heading="Conferir preço do Atlas Mônaco Plus"
 				description={offerFreightDescription}
-				mercadoLivreUrl={produtos.atlasMonacoPlus.ml}
+				mercadoLivreUrl={produtos.atlasMonacoPlus.ml!}
 				shopeeUrl={produtos.atlasMonacoPlus.shopee}
 				mlCtaLabel={mlFreightCta}
 				shopeeCtaLabel={shopeeFreightCta}
@@ -274,16 +291,17 @@ const structuredData = {
 			</p>
 		</section>
 
-		<!-- Shopee do Atenas Glass omitido: CTA só com ML nesta página. -->
 		<div class="mt-10">
 			<AffiliateOfferBlock
 				id="oferta-atenas-glass"
 				productName="Atlas Atenas Glass"
 				productId="atlasAtenasGlass"
 				heading="Conferir preço do Atlas Atenas Glass"
-				description="Confira preço, frete e prazo de entrega na sua região no Mercado Livre."
-				mercadoLivreUrl={produtos.atlasAtenasGlass.ml}
+				description={offerFreightDescription}
+				mercadoLivreUrl={produtos.atlasAtenasGlass.ml!}
+				shopeeUrl={produtos.atlasAtenasGlass.shopee}
 				mlCtaLabel={mlFreightCta}
+				shopeeCtaLabel={shopeeFreightCta}
 				trustLines={offerTrustLines}
 			/>
 		</div>

@@ -16,6 +16,10 @@ const blog = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		/** `<title>` SERP quando diferente do title editorial (H1 permanece `title`/`headline`). */
+		seoTitle: z.string().optional(),
+		/** Meta description SERP quando diferente do description editorial/visível. */
+		seoDescription: z.string().optional(),
 		/** H1 editorial quando o title é a frase de SEO. O template só lê este campo em `/blog/fogao-cabe-no-meu-nicho/`. */
 		headline: z.string().optional(),
 		pubDate: z.coerce.date(),
@@ -37,6 +41,10 @@ const melhores = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		/** `<title>` SERP quando diferente do title/headline editorial (H1 permanece intacto). */
+		seoTitle: z.string().optional(),
+		/** Meta description SERP quando diferente do description editorial/visível. */
+		seoDescription: z.string().optional(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		category: z.string(),

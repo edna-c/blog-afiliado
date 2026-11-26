@@ -1,6 +1,12 @@
 ---
-import type { ProductId } from '../data/products';
-import { mlAffiliateAttrs, shopeeAffiliateAttrs } from '../utils/affiliateTracking';
+import { produtos, type ProductId } from '../data/products';
+import {
+	mlAffiliateAttrs,
+	pageSlugFromPathname,
+	resolveProductOfferUrl,
+	shopeeAffiliateAttrs,
+	type AffiliateCtaPosition,
+} from '../utils/affiliateTracking';
 
 interface Props {
 	heading: string;
@@ -17,6 +23,8 @@ interface Props {
 	shopeeCtaLabel?: string;
 	/** Substitui as duas primeiras linhas de confiança; a linha de política de afiliados permanece. */
 	trustLines?: string[];
+	/** Posição do CTA no contrato `affiliate_click` (default: offer_block). */
+	ctaPosition?: AffiliateCtaPosition;
 }
 
 const {
@@ -31,11 +39,20 @@ const {
 	mlCtaLabel,
 	shopeeCtaLabel,
 	trustLines,
+	ctaPosition = 'offer_block',
 } = Astro.props;
 
 const isFeatured = variant === 'featured';
-const mlAttrs = mlAffiliateAttrs(productId, 'offer_block');
-const shopeeAttrs = shopeeAffiliateAttrs(productId, 'offer_block');
+const pageSlug = pageSlugFromPathname(Astro.url.pathname);
+const inventory = produtos[productId];
+const resolvedMlUrl =
+	resolveProductOfferUrl(inventory, 'ml', pageSlug, ctaPosition) ?? mercadoLivreUrl;
+const resolvedShopeeUrl =
+	(shopeeUrl
+		? resolveProductOfferUrl(inventory, 'shopee', pageSlug, ctaPosition) ?? shopeeUrl
+		: undefined) || undefined;
+const mlAttrs = mlAffiliateAttrs(productId, ctaPosition);
+const shopeeAttrs = shopeeAffiliateAttrs(productId, ctaPosition);
 const resolvedMlLabel =
 	mlCtaLabel ?? (isFeatured ? 'Ver melhor preço no Mercado Livre' : 'Ver preço no Mercado Livre');
 const resolvedShopeeLabel = shopeeCtaLabel ?? 'Ver oferta na Shopee';
@@ -73,8 +90,8 @@ const resolvedTrustLines = trustLines ?? [
 	</div>
 	<div class="mt-6 cta-affiliate-pair">
 		<a
-			href={mercadoLivreUrl}
-			class:list={['cta-affiliate cta-affiliate--ml', !shopeeUrl && 'sm:col-span-2']}
+			href={resolvedMlUrl}
+			class:list={['cta-affiliate cta-affiliate--ml', !resolvedShopeeUrl && 'sm:col-span-2']}
 			target="_blank"
 			rel="noopener noreferrer nofollow sponsored"
 			aria-label={`${resolvedMlLabel} (${productName}) — abre em nova aba (link patrocinado)`}
@@ -84,9 +101,9 @@ const resolvedTrustLines = trustLines ?? [
 			<span class="min-w-0 text-balance">{resolvedMlLabel}</span>
 		</a>
 		{
-			shopeeUrl ? (
+			resolvedShopeeUrl ? (
 				<a
-					href={shopeeUrl}
+					href={resolvedShopeeUrl}
 					class="cta-affiliate cta-affiliate--shopee"
 					target="_blank"
 					rel="noopener noreferrer nofollow sponsored"

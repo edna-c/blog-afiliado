@@ -27,6 +27,20 @@ export type ProdutoAfiliado = {
 	 * Não marcar `mlGeneratedByPanel` / `shopeeGeneratedByPanel` enquanto isto for true.
 	 */
 	affiliatePending?: boolean;
+	/**
+	 * URLs de saída com tracking por página/posição (ML/Shopee).
+	 * Chave: `pageSlug` ou `pageSlug|ctaPosition` (ex.: `/fogao-atlas-e-bom|hero`).
+	 * Não altera `ml`/`shopee` — só sobrescreve quando a chave bater.
+	 */
+	trackingUrls?: {
+		ml?: Record<string, string>;
+		shopee?: Record<string, string>;
+	};
+	/**
+	 * sub_id Shopee por página/posição — reservado para cadastro futuro
+	 * quando o painel gerar links com Sub_id preenchido.
+	 */
+	shopeeSubIds?: Record<string, string>;
 };
 
 export const produtos = {

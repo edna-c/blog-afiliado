@@ -1,6 +1,8 @@
 ---
 title: 'Melhor fogão 4 bocas em 2026: os 3 modelos para decidir agora'
 description: 'Consul CFO4NAR, Electrolux FE4IW e Atlas Mônaco Plus — ranking 2026 com perfil de uso, prós/contras e preço na loja parceira.'
+seoTitle: 'Melhor Fogão 4 Bocas (2026): Top 3 Modelos Bons e Baratos que Valem a Pena'
+seoDescription: 'Compare os melhores fogões 4 bocas de 2026 (Consul, Electrolux e Atlas). Veja prós, contras, medidas e ofertas com melhor custo-benefício.'
 pubDate: 2026-07-07
 updatedDate: 2026-11-11
 category: 'Guia de Compra'

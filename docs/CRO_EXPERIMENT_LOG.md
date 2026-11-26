@@ -40,6 +40,7 @@ A tabela abaixo é o registro histórico. As colunas Resultado e Decisão perman
 | **CRO-001** | Aproximar o CTA do momento da decisão aumenta os cliques afiliados | CTA afiliado único no Hero dos hubs Melhores (5 bocas, 4 bocas, mesa de vidro), SSOT via `featuredHeroProduct` | **Parcialmente encerrado no 5 bocas** (17/ago/2026): a URL `/melhores/melhor-fogao-5-bocas/` não era a dona da intenção — ranking fica na home. Janela segue só em 4 bocas e mesa de vidro. | Aguardando janela nas 2 URLs restantes |
 | **CRO-002** | Oferta direta na tabela comparativa da Home aumenta a captura de intenção de compra sem reduzir de forma relevante os cliques dos cards | Coluna “Onde comprar” na tabela da Home (5 CTAs SSOT); microcopy do CTA do hero e rótulo do bloco comercial | **Em observação** (17/set/2026) | Aguardando janela na Home (`/`). Sem veredito. |
 | **CRO-003** | Explicitar a vantagem própria de cada produto pode facilitar a comparação e a decisão | Somente os textos `benefits` dos três cards em `/melhores/melhor-fogao-5-bocas/` (`commercialGuideBlocks.ts`) | **Implementado, auditado e aprovado; aguardando publicação** (06/nov/2026) | Sucesso não declarado — depende de dados posteriores comparáveis |
+| **CRO-004** | Replicar a anatomia de CTA/frete do cooktop 5 bocas (alta conversão orgânico→afiliado) nos hubs 4 bocas, mesa de vidro e na página Atlas aumenta `affiliate_click` sem alterar o CRO-003 | Microcopy de frete/entrega nos CTAs acima da dobra + trust lines objetivas; Atlas com Mônaco + Atenas (ML+Shopee) acima da dobra | **Em andamento** (25/nov/2026) | Aguardando janela pós-deploy |
 
 ---
 
@@ -142,6 +143,29 @@ A seção “Sprint B (só se CRO-001 = Sucesso)”, no final deste arquivo, per
 | Data deploy | _preencher após ir a produção_ |
 | Veredito / sucesso | **Não declarado.** Depende de dados posteriores comparáveis. Não declarar sucesso, neutralidade ou fracasso antes da janela pós-publicação. |
 | Não contaminação | Não alterar outros CTAs, ordem dos produtos, links, badges, tabela, SEO nem demais páginas durante a janela de observação deste experimento |
+
+---
+
+## CRO-004 — detalhe
+
+| Campo | Valor |
+|-------|--------|
+| Nome | CRO-004 — Escala do padrão Cooktop 5 bocas |
+| Data de registro | 25/nov/2026 |
+| Páginas | `/melhores/melhor-fogao-4-bocas/`, `/melhores/melhor-fogao-mesa-de-vidro/`, `/fogao-atlas-e-bom/` |
+| Hipótese | A microcopy objetiva de preço/frete/entrega nos CTAs acima da dobra (padrão que converteu ~50% dos cliques orgânicos em `/melhores/melhor-cooktop-5-bocas/`) aumenta `affiliate_click` nessas URLs comerciais com CTR/conversão fracos. |
+| Elemento alterado | (1) `mlCtaText`/`shopeeCtaText` frete nos cards/hero dos dois hubs Melhores; (2) trust lines dos cards nesses hubs; (3) `freightCta` nas justificativas; (4) blocos Atlas acima da dobra com Mônaco + Atenas (ML+Shopee) e microcopy de voltagem/frete. |
+| Elementos preservados | CRO-003 (`/melhores/melhor-fogao-5-bocas/` benefits e CTAs); URLs/rotas; contrato base de `affiliate_click` (`product_id`, `merchant`, `cta_type`, `cta_position`, `page_type`); short links em `products.ts`. |
+| Tracking | Evento existente `affiliate_click` + parâmetro aditivo `page_slug` (Frente 2). |
+| KPI principal | `affiliate_click` com `page_slug` ∈ {`/melhores/melhor-fogao-4-bocas`, `/melhores/melhor-fogao-mesa-de-vidro`, `/fogao-atlas-e-bom`} |
+| KPI secundário | Taxa clique orgânico GSC → `affiliate_click` por URL; cliques com `cta_position` = `hero` / `product_card` / `offer_block` |
+| Janela | ≥ 14 dias corridos pós-deploy **ou** evidência clara no GA4 (o que vier depois), sem novo CRO no funil medido |
+| Sucesso | Subida relevante de `affiliate_click` (e/ou taxa orgânico→afiliado) nas 3 URLs **sem** depender só de mais tráfego |
+| Neutro | Variação fraca / ambígua |
+| Fracasso | Cliques afiliados ≈ iguais ou piores → hipótese de microcopy/anatomia não confirmada nesses destinos |
+| Não contaminação | Não alterar CRO-003, Home, hubs cooktop, nem novos experimentos CRO no funil medido durante a janela |
+| Data deploy | _preencher após ir a produção_ |
+| Veredito | **Em andamento** — sem vencedor nem perdedor |
 
 ---
 

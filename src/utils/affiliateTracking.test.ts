@@ -5,7 +5,9 @@ import {
 	isProductId,
 	mlAffiliateAttrs,
 	normalizePathname,
+	pageSlugFromPathname,
 	resolvePageType,
+	resolveProductOfferUrl,
 	shopeeAffiliateAttrs,
 	shouldEmitAffiliateClick,
 } from './affiliateTracking.ts';
@@ -38,6 +40,44 @@ describe('normalizePathname', () => {
 	it('garante barra final', () => {
 		assert.equal(normalizePathname('/melhores'), '/melhores/');
 		assert.equal(normalizePathname('/'), '/');
+	});
+});
+
+describe('pageSlugFromPathname', () => {
+	it('remove barra final e preserva a home', () => {
+		assert.equal(pageSlugFromPathname('/'), '/');
+		assert.equal(pageSlugFromPathname('/fogao-atlas-e-bom/'), '/fogao-atlas-e-bom');
+		assert.equal(pageSlugFromPathname('/melhores/melhor-fogao-4-bocas/'), '/melhores/melhor-fogao-4-bocas');
+		assert.equal(pageSlugFromPathname('/melhores/melhor-fogao-4-bocas'), '/melhores/melhor-fogao-4-bocas');
+	});
+});
+
+describe('resolveProductOfferUrl', () => {
+	it('preserva short link quando não há trackingUrls', () => {
+		assert.equal(
+			resolveProductOfferUrl({ ml: 'https://meli.la/abc' }, 'ml', '/fogao-atlas-e-bom', 'hero'),
+			'https://meli.la/abc',
+		);
+	});
+
+	it('prioriza chave slug|position e cai para slug', () => {
+		const product = {
+			ml: 'https://meli.la/base',
+			trackingUrls: {
+				ml: {
+					'/fogao-atlas-e-bom': 'https://meli.la/slug',
+					'/fogao-atlas-e-bom|hero': 'https://meli.la/hero',
+				},
+			},
+		};
+		assert.equal(
+			resolveProductOfferUrl(product, 'ml', '/fogao-atlas-e-bom', 'hero'),
+			'https://meli.la/hero',
+		);
+		assert.equal(
+			resolveProductOfferUrl(product, 'ml', '/fogao-atlas-e-bom', 'offer_block'),
+			'https://meli.la/slug',
+		);
 	});
 });
 

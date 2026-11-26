@@ -1,6 +1,8 @@
 ---
 title: 'Fogão com mesa de vidro ou inox: qual o melhor?'
 description: 'Fogão com mesa de vidro ou inox: qual o melhor para a sua rotina? Depende de como a casa usa o fogão. Defina o tampo primeiro e, depois, compare os modelos.'
+seoTitle: 'Fogão Mesa de Vidro ou Inox: Qual o Melhor e Mais Durável em 2026?'
+seoDescription: 'Compare limpeza, resistência, risco de quebrar e preço entre fogão mesa de vidro e inox. Veja qual vale mais a pena para sua cozinha antes de decidir.'
 pubDate: 2026-06-16
 updatedDate: 2026-09-16
 category: 'Guia'

@@ -2,7 +2,11 @@
  * Mensuração comercial P0 — contrato de `affiliate_click` (GA4).
  * Vocabulários fechados; product_id = chave de `src/data/products.ts`.
  */
-import { produtos, type ProductId } from '../data/products.ts';
+import {
+	produtos,
+	type ProductId,
+	type ProdutoAfiliado,
+} from '../data/products.ts';
 
 export type { ProductId };
 
@@ -71,6 +75,37 @@ export function normalizePathname(pathname: string): string {
 	if (!pathname || pathname === '/') return '/';
 	const withLeading = pathname.startsWith('/') ? pathname : `/${pathname}`;
 	return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+/**
+ * Slug de página para `affiliate_click.page_slug` e chaves de `trackingUrls`.
+ * Sem barra final (exceto a home `/`).
+ */
+export function pageSlugFromPathname(pathname: string): string {
+	if (!pathname || pathname === '/') return '/';
+	const withLeading = pathname.startsWith('/') ? pathname : `/${pathname}`;
+	return withLeading.endsWith('/') ? withLeading.slice(0, -1) : withLeading;
+}
+
+/**
+ * Resolve URL de saída sem quebrar short links atuais.
+ * Se existir `trackingUrls[merchant][slug|position]` ou `[slug]`, usa; senão `ml`/`shopee`.
+ */
+export function resolveProductOfferUrl(
+	product: ProdutoAfiliado,
+	merchant: 'ml' | 'shopee',
+	pageSlug?: string,
+	ctaPosition?: AffiliateCtaPosition | string,
+): string | undefined {
+	const base = merchant === 'ml' ? product.ml : product.shopee;
+	if (!pageSlug) return base;
+	const byKey = product.trackingUrls?.[merchant];
+	if (!byKey) return base;
+	if (ctaPosition) {
+		const positioned = byKey[`${pageSlug}|${ctaPosition}`];
+		if (positioned) return positioned;
+	}
+	return byKey[pageSlug] ?? base;
 }
 
 /**

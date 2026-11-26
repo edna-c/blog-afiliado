@@ -195,6 +195,9 @@ const site = Astro.site ?? new URL('https://casapraticaeletro.com.br');
 const canonical = new URL(Astro.url.pathname, site).href;
 const faq = guide.data.faq;
 const headline = guide.data.headline ?? guide.data.title;
+/** Meta SERP — não altera H1 (`headline`) nem o `description` editorial visível. */
+const pageSeoTitle = guide.data.seoTitle ?? `${guide.data.title} | Casa Prática Eletro`;
+const pageSeoDescription = guide.data.seoDescription ?? guide.data.description;
 const lead = guide.data.lead;
 const dek = guide.data.dek;
 const eyebrow = guide.data.eyebrow ?? `Guia de Compra · ${guide.data.category}`;
@@ -239,8 +242,8 @@ const graph: Record<string, unknown>[] = [
 		'@type': 'WebPage',
 		'@id': webpageId,
 		url: canonical,
-		name: `${guide.data.title} | Casa Prática Eletro`,
-		description: guide.data.description,
+		name: pageSeoTitle,
+		description: pageSeoDescription,
 		mainEntity: { '@id': articleId },
 		...(ogImage ? { primaryImageOfPage: { '@type': 'ImageObject', url: ogImage } } : {}),
 	},
@@ -248,7 +251,7 @@ const graph: Record<string, unknown>[] = [
 		'@type': 'Article',
 		'@id': articleId,
 		headline,
-		description: guide.data.description,
+		description: pageSeoDescription,
 		...(ogImage ? { image: [ogImage] } : {}),
 		author: { '@id': orgId },
 		publisher: { '@id': orgId },
@@ -274,12 +277,12 @@ const structuredData = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <BaseLayout
-	title={`${guide.data.title} | Casa Prática Eletro`}
-	description={guide.data.description}
+	title={pageSeoTitle}
+	description={pageSeoDescription}
 	canonical={canonical}
 	openGraph={{
-		title: `${guide.data.title} | Casa Prática Eletro`,
-		description: guide.data.description,
+		title: pageSeoTitle,
+		description: pageSeoDescription,
 		url: canonical,
 		...(ogImage ? { image: ogImage, imageAlt: coverAlt } : {}),
 		type: 'article',

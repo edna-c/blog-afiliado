@@ -102,6 +102,7 @@ const ogSiteName = openGraph?.siteName ?? 'Casa Prática Eletro';
 		<!-- P0: affiliate_click — listener único por delegação; não altera navegação -->
 		<script>
 			import {
+				pageSlugFromPathname,
 				shouldEmitAffiliateClick,
 				type AffiliateClickSnapshot,
 			} from '../utils/affiliateTracking';
@@ -142,6 +143,7 @@ const ogSiteName = openGraph?.siteName ?? 'Casa Prática Eletro';
 						cta_type: ctaType,
 						cta_position: ctaPosition,
 						page_type: pageType,
+						page_slug: pageSlugFromPathname(window.location.pathname),
 					});
 				},
 				false,

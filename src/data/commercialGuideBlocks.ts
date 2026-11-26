@@ -12,6 +12,10 @@ export type CommercialGuideId =
 /** Fallback único para rótulo do CTA ML quando o produto não define `mlCtaText`. */
 export const DEFAULT_MERCADO_LIVRE_CTA_TEXT = 'VER PREÇO NO MERCADO LIVRE';
 export const DEFAULT_SHOPEE_CTA_TEXT = 'VER OFERTA NA SHOPEE';
+/** Microcopy de frete/entrega — padrão de alta conversão (cooktop 5 bocas / CRO-004). */
+export const FREIGHT_MERCADO_LIVRE_CTA_TEXT =
+	'👉 Ver preço, frete grátis e entrega rápida no Mercado Livre';
+export const FREIGHT_SHOPEE_CTA_TEXT = '👉 Ver preço, frete grátis e entrega rápida na Shopee';
 
 export type CommercialTopProductsCopy = {
 	eyebrow: string;
@@ -246,8 +250,8 @@ const melhorFogao4Bocas: CommercialGuideBlock = {
 			productId: 'consulCF04NAR',
 			mercadoLivreUrl: produtos.consulCF04NAR.ml,
 			shopeeUrl: produtos.consulCF04NAR.shopee,
-			mlCtaText: DEFAULT_MERCADO_LIVRE_CTA_TEXT,
-			shopeeCtaText: DEFAULT_SHOPEE_CTA_TEXT,
+			mlCtaText: FREIGHT_MERCADO_LIVRE_CTA_TEXT,
+			shopeeCtaText: FREIGHT_SHOPEE_CTA_TEXT,
 			image: '/images/melhores/melhor-fogao-4-bocas/consul-cf04nar.webp',
 			imageAlt: 'Fogão Consul CFO4NAR 4 bocas inox com acendimento automático',
 			featured: true,
@@ -268,8 +272,8 @@ const melhorFogao4Bocas: CommercialGuideBlock = {
 			productId: 'electroluxFE4IW',
 			mercadoLivreUrl: produtos.electroluxFE4IW.ml,
 			shopeeUrl: produtos.electroluxFE4IW.shopee,
-			mlCtaText: DEFAULT_MERCADO_LIVRE_CTA_TEXT,
-			shopeeCtaText: DEFAULT_SHOPEE_CTA_TEXT,
+			mlCtaText: FREIGHT_MERCADO_LIVRE_CTA_TEXT,
+			shopeeCtaText: FREIGHT_SHOPEE_CTA_TEXT,
 			image: '/images/melhores/melhor-fogao-4-bocas/electrolux-fe4iw.webp',
 			imageAlt: 'Fogão Electrolux Efficient FE4IW branco com mesa inox',
 		},
@@ -289,8 +293,8 @@ const melhorFogao4Bocas: CommercialGuideBlock = {
 			productId: 'atlasMonacoPlus',
 			mercadoLivreUrl: produtos.atlasMonacoPlus.ml,
 			shopeeUrl: produtos.atlasMonacoPlus.shopee,
-			mlCtaText: DEFAULT_MERCADO_LIVRE_CTA_TEXT,
-			shopeeCtaText: DEFAULT_SHOPEE_CTA_TEXT,
+			mlCtaText: FREIGHT_MERCADO_LIVRE_CTA_TEXT,
+			shopeeCtaText: FREIGHT_SHOPEE_CTA_TEXT,
 			image: '/images/melhores/melhor-fogao-4-bocas/atlas-monaco-plus.webp',
 			imageAlt: 'Fogão Atlas Mônaco Plus preto com mesa inox',
 		},
@@ -380,8 +384,8 @@ const melhorFogaoMesaDeVidro: CommercialGuideBlock = {
 			productId: 'consulCFO4VAR',
 			mercadoLivreUrl: produtos.consulCFO4VAR.ml,
 			shopeeUrl: produtos.consulCFO4VAR.shopee,
-			mlCtaText: DEFAULT_MERCADO_LIVRE_CTA_TEXT,
-			shopeeCtaText: DEFAULT_SHOPEE_CTA_TEXT,
+			mlCtaText: FREIGHT_MERCADO_LIVRE_CTA_TEXT,
+			shopeeCtaText: FREIGHT_SHOPEE_CTA_TEXT,
 			imageVisualScale: 1,
 			image: '/images/melhores/melhor-fogao-mesa-de-vidro/consul-cfo4var.webp',
 			imageAlt: 'Fogão Consul CFO4VAR 4 bocas com mesa de vidro temperado',
@@ -403,8 +407,8 @@ const melhorFogaoMesaDeVidro: CommercialGuideBlock = {
 			productId: 'brastempBFO4VAE',
 			mercadoLivreUrl: produtos.brastempBFO4VAE.ml,
 			shopeeUrl: produtos.brastempBFO4VAE.shopee,
-			mlCtaText: DEFAULT_MERCADO_LIVRE_CTA_TEXT,
-			shopeeCtaText: DEFAULT_SHOPEE_CTA_TEXT,
+			mlCtaText: FREIGHT_MERCADO_LIVRE_CTA_TEXT,
+			shopeeCtaText: FREIGHT_SHOPEE_CTA_TEXT,
 			imageVisualScale: 1,
 			image: '/images/melhores/melhor-fogao-mesa-de-vidro/brastemp-bfo4vae.webp',
 			imageAlt: 'Fogão Brastemp BFO4VAE 4 bocas preto com mesa de vidro e grades duplas',
@@ -425,8 +429,8 @@ const melhorFogaoMesaDeVidro: CommercialGuideBlock = {
 			productId: 'atlasAtenasGlass',
 			mercadoLivreUrl: produtos.atlasAtenasGlass.ml,
 			shopeeUrl: produtos.atlasAtenasGlass.shopee,
-			mlCtaText: DEFAULT_MERCADO_LIVRE_CTA_TEXT,
-			shopeeCtaText: DEFAULT_SHOPEE_CTA_TEXT,
+			mlCtaText: FREIGHT_MERCADO_LIVRE_CTA_TEXT,
+			shopeeCtaText: FREIGHT_SHOPEE_CTA_TEXT,
 			imageVisualScale: 1,
 			image: '/images/melhores/melhor-fogao-mesa-de-vidro/atlas-atenas-glass.webp',
 			imageAlt: 'Fogão Atlas Atenas Glass (Top Glass) 4 bocas preto com mesa de vidro temperado',

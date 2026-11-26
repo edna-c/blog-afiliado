@@ -85,6 +85,9 @@ const sectionId = isGuideEmbed ? 'guia-comercial-produtos' : 'top-produtos';
 /** Âncora de justificativas na própria página — fallback quando não há review do SKU. */
 const justificativaHref = guideBlock?.reviewPathPrefix;
 const productNoun = guideBlock?.productNoun ?? 'fogão';
+/** CRO-004 — microcopy objetiva nos cards (não altera fogão 5 bocas / CRO-003). */
+const cro004FreightGuides = new Set(['melhor-fogao-4-bocas', 'melhor-fogao-mesa-de-vidro']);
+const useFreightCardTrust = guideId != null && cro004FreightGuides.has(guideId);
 
 const badgeToneClass: Record<ProductBadgeTone, string> = {
 	emerald:
@@ -302,9 +305,19 @@ function productAnalysisLink(product: CommercialProduct): {
 											{productAnalysisLink(p).label}
 										</a>
 										<ul class="space-y-1 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-on-ink-muted sm:text-xs">
-											<li>✔ Ofertas atualizadas hoje</li>
-											<li>✔ Frete pode variar por região</li>
-											<li>✔ Estoque pode variar — ver disponibilidade na loja</li>
+											{useFreightCardTrust ? (
+												<>
+													<li>✔ Confira preço, frete e prazo no anúncio</li>
+													<li>✔ Entrega conforme a sua região</li>
+													<li>✔ Estoque atualizado na loja parceira</li>
+												</>
+											) : (
+												<>
+													<li>✔ Ofertas atualizadas hoje</li>
+													<li>✔ Frete pode variar por região</li>
+													<li>✔ Estoque pode variar — ver disponibilidade na loja</li>
+												</>
+											)}
 										</ul>
 									</div>
 								</div>

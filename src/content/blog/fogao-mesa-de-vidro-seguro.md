@@ -1,6 +1,8 @@
 ---
 title: 'Fogão com mesa de vidro é perigoso? Riscos reais e o que é seguro'
 description: 'Fogão com mesa de vidro é perigoso? No uso doméstico normal, não — o risco aumenta com impactos e instalação inadequada. Veja os principais riscos e cuidados.'
+seoTitle: 'Fogão com Mesa de Vidro é Seguro ou Estoura? O Que Ninguém Te Conta (2026)'
+seoDescription: 'Tem medo do vidro temperado quebrar? Entenda o que realmente causa acidentes em fogões com mesa de vidro, quais marcas são mais seguras e como usar sem riscos.'
 pubDate: 2026-06-05
 updatedDate: 2026-08-17
 category: 'Guia'
